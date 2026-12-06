@@ -8,7 +8,7 @@
   @company: USBONG
   @author: SYSON, MICHAEL B.
   @date created: 20211011
-  @date updated: 20261101; from 20261022
+  @date updated: 20261206; from 20261101
   @website address: http://www.usbong.ph
 
   Note: "default.md", not "default.md.txt";
@@ -4528,7 +4528,21 @@ else {
 			echo $sReferenceWebsiteAccessedDateShortened."<br/>";
 
 			$sReferenceWebsiteTempUpdated = str_replace("watch?v=","embed/",$sReferenceWebsiteTemp);
-			
+
+			//added by Mike, 20261206
+			//------------------------------			
+			//input: https://www.youtube.com/watch?v=r5yzK63EIBc&t=6891s
+			//output: https://www.youtube.com/embed/r5yzK63EIBc?start=6891
+						
+			if (strpos($sReferenceWebsiteTempUpdated,"&t=")!==false) {
+				//$sReferenceWebsiteTempUpdated = $sReferenceWebsiteTemp;
+				//$sReferenceWebsiteTempUpdated = "https://www.youtube.com/embed/r5yzK63EIBc?start=6891";
+				$sReferenceWebsiteTempUpdated = str_replace("&t=","?start=",$sReferenceWebsiteTempUpdated);
+				
+				$sReferenceWebsiteTempUpdated=substr($sReferenceWebsiteTempUpdated,0,strlen($sReferenceWebsiteTempUpdated)-1);
+			}
+			//------------------------------
+		
 			//added by Mike, 20250526
 			$sReferenceWebsiteTempUpdated = str_replace("shorts/","embed/",$sReferenceWebsiteTempUpdated);
 			
